@@ -70,37 +70,18 @@ class DashboardManager {
   }
 
   bindHistorialFilters() {
-    // Agregar botones de filtro si no existen
-    const activityHeader = document.querySelector('.recent-activity h2');
-    if (activityHeader && !document.getElementById('filterButtons')) {
-      const filterDiv = document.createElement('div');
-      filterDiv.id = 'filterButtons';
-      filterDiv.style.cssText = 'display: flex; gap: 0.5rem; margin-left: auto;';
-      filterDiv.innerHTML = `
-        <button class="filter-btn active" data-periodo="hoy">Hoy</button>
-        <button class="filter-btn" data-periodo="semana">Semana</button>
-        <button class="filter-btn" data-periodo="mes">Mes</button>
-      `;
-      
-      activityHeader.parentElement.style.display = 'flex';
-      activityHeader.parentElement.style.justifyContent = 'space-between';
-      activityHeader.parentElement.style.alignItems = 'center';
-      activityHeader.parentElement.appendChild(filterDiv);
+    const filterButtons = document.querySelectorAll('.filter-btn');
 
-      // Event listeners para los filtros
-      filterDiv.querySelectorAll('.filter-btn').forEach(btn => {
-        btn.addEventListener('click', async (e) => {
-          // Actualizar botón activo
-          filterDiv.querySelectorAll('.filter-btn').forEach(b => b.classList.remove('active'));
-          btn.classList.add('active');
-          
-          // Cambiar periodo y recargar
-          this.periodoHistorial = btn.dataset.periodo;
-          await this.loadRecentActivity();
+    filterButtons.forEach(btn => {
+        btn.addEventListener('click', async () => {
+            document.querySelectorAll('.filter-btn').forEach(b => b.classList.remove('active'));
+            btn.classList.add('active');
+
+            this.periodoHistorial = btn.dataset.periodo;
+            await this.loadRecentActivity();
         });
-      });
-    }
-  }
+    });
+}
 
   updateUserInterface() {
     // Mostrar información del usuario

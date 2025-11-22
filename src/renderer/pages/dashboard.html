@@ -1,5 +1,6 @@
 <!DOCTYPE html>
 <html lang="es">
+
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
@@ -7,6 +8,7 @@
     <link rel="stylesheet" href="../css/main.css">
     <link rel="stylesheet" href="../css/dashboard.css">
 </head>
+
 <body>
     <div class="app-container">
         <!-- Header -->
@@ -53,7 +55,7 @@
                             <p class="stat-number" id="ventasHoy">$0</p>
                         </div>
                     </div>
-                    
+
                     <div class="stat-card">
                         <div class="stat-icon">👥</div>
                         <div class="stat-info">
@@ -61,7 +63,7 @@
                             <p class="stat-number" id="clientesActivos">0</p>
                         </div>
                     </div>
-                    
+
                     <div class="stat-card">
                         <div class="stat-icon">📦</div>
                         <div class="stat-info">
@@ -69,7 +71,7 @@
                             <p class="stat-number" id="productosStock">0</p>
                         </div>
                     </div>
-                    
+
                     <div class="stat-card">
                         <div class="stat-icon">🏃</div>
                         <div class="stat-info">
@@ -101,14 +103,24 @@
                 <!-- Actividad Reciente -->
                 <div class="recent-activity">
                     <h2>Actividad Reciente</h2>
+
                     <div class="activity-list" id="activityList">
                         <p class="no-activity">No hay actividad reciente</p>
                     </div>
+
+                    <!-- contenedor fijo para los botones -->
+                    <div id="filterButtons" class="filter-buttons">
+                        <button class="filter-btn active" data-periodo="hoy">Hoy</button>
+                        <button class="filter-btn" data-periodo="semana">Semana</button>
+                        <button class="filter-btn" data-periodo="mes">Mes</button>
+                    </div>
                 </div>
+
             </div>
         </main>
     </div>
 
     <script src="../js/dashboard.js"></script>
 </body>
+
 </html>
